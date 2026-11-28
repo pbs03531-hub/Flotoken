@@ -1,22 +1,288 @@
 
 {% extends "base.html" %}
 
-{% block title %}Restaurant Takeaway Tokens{% endblock %}
+{% block title %}FloToken | Restaurant Takeaway Token Platform{% endblock %}
+
+{% block themecolor %}#C2410C{% endblock %}
 
 {% block head %}
-<meta name="description" content="FloToken helps restaurants manage takeaway orders with digital tokens and customer order tracking.">
+<meta name="description" content="FloToken helps restaurants manage takeaway orders using digital tokens. Customers can choose restaurants, place orders and track their tokens.">
+
 <link rel="canonical" href="https://flotoken.shop/">
 
+<meta property="og:type" content="website">
+<meta property="og:title" content="FloToken | Restaurant Takeaway Token Platform">
+<meta property="og:description" content="Digital takeaway tokens and order tracking for restaurants and customers.">
+<meta property="og:url" content="https://flotoken.shop/">
+
 <style>
-    /* Homepage background only */
-    body.landing-page {
-        background: linear-gradient(
-            135deg,
-            #fff9f4 0%,
-            #fff0e4 50%,
-            #ffe0c2 100%
-        );
+body.landing-page {
+    background:
+        radial-gradient(ellipse at top right, #ffdfc2 0%, transparent 48%),
+        linear-gradient(135deg, #fffaf5, #fff0e4, #fff7ed);
+    min-height: 100vh;
+}
+
+main.container.landing-main {
+    width: min(1080px, calc(100% - 32px));
+    max-width: 1080px;
+    margin: auto;
+    padding: 28px 0 60px;
+}
+
+.fl-home {
+    color: #431407;
+}
+
+.fl-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 55px;
+}
+
+.fl-nav a {
+    color: #9a3412;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fl-hero {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 38px;
+}
+
+.fl-pill {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #ffedd5;
+    color: #c2410c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fl-hero h1 {
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.12;
+    margin: 20px 0 14px;
+    color: #431407;
+}
+
+.fl-highlight {
+    color: #ea580c;
+}
+
+.fl-hero p {
+    color: #795548;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.fl-access {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto 65px;
+}
+
+.fl-access-card {
+    background: rgba(255,255,255,.92);
+    border: 1px solid #fed7aa;
+    border-radius: 18px;
+    padding: 27px;
+    text-decoration: none;
+    color: #431407;
+    box-shadow: 0 10px 30px rgba(154,52,18,.07);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.fl-access-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(154,52,18,.13);
+}
+
+.fl-access-icon {
+    font-size: 30px;
+    margin-bottom: 14px;
+}
+
+.fl-access-card h2 {
+    color: #c2410c;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.fl-access-card p {
+    color: #78716c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.fl-access-link {
+    display: inline-block;
+    background: #ea580c;
+    color: white;
+    border-radius: 9px;
+    padding: 10px 17px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.fl-section {
+    margin: 65px 0;
+}
+
+.fl-section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 30px;
+}
+
+.fl-section-heading h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    color: #431407;
+    margin: 10px 0;
+}
+
+.fl-section-heading p {
+    color: #795548;
+    line-height: 1.7;
+}
+
+.fl-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.fl-feature {
+    background: rgba(255,255,255,.88);
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    padding: 23px;
+}
+
+.fl-feature-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.fl-feature h3 {
+    color: #9a3412;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.fl-feature p {
+    color: #78716c;
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.fl-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.fl-step {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+}
+
+.fl-step-number {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ea580c;
+    color: white;
+    font-weight: 800;
+    margin: 0 auto 14px;
+}
+
+.fl-step h3 {
+    color: #9a3412;
+    margin: 0 0 8px;
+}
+
+.fl-step p {
+    color: #78716c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.fl-bottom {
+    background: linear-gradient(120deg, #c2410c, #f97316);
+    color: white;
+    padding: 38px 24px;
+    border-radius: 22px;
+    text-align: center;
+    margin-top: 65px;
+}
+
+.fl-bottom h2 {
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.fl-bottom p {
+    line-height: 1.7;
+    color: #fff7ed;
+}
+
+.fl-bottom a {
+    display: inline-block;
+    background: white;
+    color: #c2410c;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.fl-footer {
+    text-align: center;
+    padding: 35px 10px 5px;
+    color: #9a3412;
+    font-size: 13px;
+}
+
+.fl-footer a {
+    color: #c2410c;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (max-width: 680px) {
+    .fl-access,
+    .fl-features,
+    .fl-steps {
+        grid-template-columns: 1fr;
     }
+
+    .fl-nav {
+        margin-bottom: 38px;
+    }
+
+    .fl-section {
+        margin: 45px 0;
+    }
+
+    .fl-access {
+        margin-bottom: 45px;
+    }
+}
 </style>
 {% endblock %}
 
@@ -24,46 +290,209 @@
 
 {% block header %}{% endblock %}
 
-{% block mainclass %}auth-wrap{% endblock %}
+{% block mainclass %}landing-main{% endblock %}
 
 {% block content %}
 
-<div class="auth-card stack landing">
+<div class="fl-home">
 
-    <div class="center">
-        <span class="brand big"><i>F</i></span>
+    <nav class="fl-nav">
+        <span class="brand">
+            <i>F</i>
+            <span>FloToken</span>
+        </span>
 
-        <h1>FloToken</h1>
+        <a href="/pricing">View Pricing →</a>
+    </nav>
 
-        <p class="muted">
-            Takeaway tokens for restaurants.
-            Nobody waits twice for one parcel.
+    <!-- HERO SECTION -->
+    <section class="fl-hero">
+
+        <span class="fl-pill">
+            DIGITAL TAKEAWAY TOKEN PLATFORM
+        </span>
+
+        <h1>
+            Every Order.<br>
+            <span class="fl-highlight">One Clear Token.</span>
+        </h1>
+
+        <p>
+            A simpler way for restaurants to manage takeaway
+            orders and for customers to follow their order tokens.
+            Bring the restaurant and customer experience together
+            with FloToken.
         </p>
-    </div>
 
-    <a class="choice" href="/staff" id="go-staff">
-        <b>Restaurant Login</b>
-        <span>
-            For restaurant owners and staff:
-            counter, kitchen and admin.
-        </span>
-    </a>
+    </section>
 
-    <a class="choice alt" href="/customer" id="go-customer">
-        <b>I am a Customer</b>
-        <span>
-            Sign up or log in, pick a restaurant,
-            order and track your token.
-        </span>
-    </a>
+    <!-- LOGIN OPTIONS -->
+    <section class="fl-access">
+
+        <a class="fl-access-card" href="/staff" id="go-staff">
+            <div class="fl-access-icon">🏪</div>
+
+            <h2>Restaurant Login</h2>
+
+            <p>
+                For restaurant owners and staff.
+                Manage takeaway orders and coordinate
+                counter and kitchen workflows.
+            </p>
+
+            <span class="fl-access-link">
+                Enter Restaurant →
+            </span>
+        </a>
+
+        <a class="fl-access-card" href="/customer" id="go-customer">
+            <div class="fl-access-icon">🛍️</div>
+
+            <h2>Customer Login</h2>
+
+            <p>
+                Choose a restaurant, place a takeaway
+                order and follow your token through
+                the ordering process.
+            </p>
+
+            <span class="fl-access-link">
+                Continue as Customer →
+            </span>
+        </a>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="fl-section">
+
+        <div class="fl-section-heading">
+            <span class="fl-pill">WHY FLOTOKEN?</span>
+
+            <h2>Takeaway Order Management Made Simpler</h2>
+
+            <p>
+                FloToken brings digital tokens, restaurant
+                order management and customer order tracking
+                into one platform.
+            </p>
+        </div>
+
+        <div class="fl-features">
+
+            <article class="fl-feature">
+                <div class="fl-feature-icon">🎟️</div>
+                <h3>Digital Order Tokens</h3>
+                <p>
+                    Use tokens to identify and organise
+                    takeaway orders instead of relying
+                    only on verbal order calls.
+                </p>
+            </article>
+
+            <article class="fl-feature">
+                <div class="fl-feature-icon">🍽️</div>
+                <h3>Restaurant Management</h3>
+                <p>
+                    Give restaurant teams a dedicated
+                    workspace to manage orders and
+                    coordinate counter and kitchen activity.
+                </p>
+            </article>
+
+            <article class="fl-feature">
+                <div class="fl-feature-icon">📱</div>
+                <h3>Customer Order Tracking</h3>
+                <p>
+                    Customers can choose a restaurant,
+                    place an order and follow their
+                    token from the customer interface.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="fl-section">
+
+        <div class="fl-section-heading">
+            <span class="fl-pill">HOW IT WORKS</span>
+
+            <h2>Simple Steps. Clearer Orders.</h2>
+
+            <p>
+                A straightforward ordering journey
+                for customers and restaurant teams.
+            </p>
+        </div>
+
+        <div class="fl-steps">
+
+            <article class="fl-step">
+                <div class="fl-step-number">1</div>
+                <h3>Choose a Restaurant</h3>
+                <p>
+                    Customers open the platform
+                    and select a restaurant.
+                </p>
+            </article>
+
+            <article class="fl-step">
+                <div class="fl-step-number">2</div>
+                <h3>Place Your Order</h3>
+                <p>
+                    Customers select their items
+                    and place a takeaway order.
+                </p>
+            </article>
+
+            <article class="fl-step">
+                <div class="fl-step-number">3</div>
+                <h3>Follow Your Token</h3>
+                <p>
+                    Customers track their token
+                    while restaurant staff manage
+                    the order workflow.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- PRICING CTA -->
+    <section class="fl-bottom">
+
+        <h2>Ready to Explore FloToken?</h2>
+
+        <p>
+            Discover the platform and see how digital
+            takeaway tokens can support your restaurant.
+        </p>
+
+        <a href="/pricing">Explore FloToken Pricing →</a>
+
+    </section>
 
     <button class="btn block" data-install hidden>
         Install FloToken on this phone
     </button>
 
-    <p class="muted small center">
-        <a href="/pricing">Pricing</a>
-    </p>
+    <footer class="fl-footer">
+        <p>
+            © FloToken · Digital Takeaway Token Platform
+        </p>
+
+        <p>
+            <a href="/pricing">Pricing</a>
+            ·
+            <a href="/staff">Restaurant Login</a>
+            ·
+            <a href="/customer">Customer Login</a>
+        </p>
+    </footer>
 
 </div>
 
@@ -71,8 +500,8 @@
 
 {% block scripts %}
 <script>
-    if (typeof paintInstall === 'function') {
-        paintInstall();
-    }
+if (typeof paintInstall === 'function') {
+    paintInstall();
+}
 </script>
 {% endblock %}
