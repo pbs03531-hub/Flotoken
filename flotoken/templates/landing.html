@@ -80,12 +80,11 @@ main.container.landing-main {
     line-height: 1.7;
 }
 
-/* Single centered restaurant login card */
 .fl-access {
     display: grid;
-    grid-template-columns: minmax(0, 420px);
-    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    max-width: 760px;
     margin: 0 auto 65px;
 }
 
@@ -266,10 +265,7 @@ main.container.landing-main {
 }
 
 @media (max-width: 680px) {
-    .fl-access {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
+    .fl-access,
     .fl-features,
     .fl-steps {
         grid-template-columns: 1fr;
@@ -300,16 +296,13 @@ main.container.landing-main {
 
 <div class="fl-home">
 
-    <!-- NAVIGATION -->
     <nav class="fl-nav">
-
         <span class="brand">
             <i>F</i>
             <span>FloToken</span>
         </span>
 
         <a href="/pricing">View Pricing →</a>
-
     </nav>
 
     <!-- HERO SECTION -->
@@ -333,11 +326,10 @@ main.container.landing-main {
 
     </section>
 
-    <!-- RESTAURANT LOGIN ONLY -->
+    <!-- LOGIN OPTIONS -->
     <section class="fl-access">
 
         <a class="fl-access-card" href="/staff" id="go-staff">
-
             <div class="fl-access-icon">🏪</div>
 
             <h2>Restaurant Login</h2>
@@ -351,7 +343,22 @@ main.container.landing-main {
             <span class="fl-access-link">
                 Enter Restaurant →
             </span>
+        </a>
 
+        <a class="fl-access-card" href="/customer" id="go-customer">
+            <div class="fl-access-icon">🛍️</div>
+
+            <h2>Customer Login</h2>
+
+            <p>
+                Choose a restaurant, place a takeaway
+                order and follow your token through
+                the ordering process.
+            </p>
+
+            <span class="fl-access-link">
+                Continue as Customer →
+            </span>
         </a>
 
     </section>
@@ -360,7 +367,6 @@ main.container.landing-main {
     <section class="fl-section">
 
         <div class="fl-section-heading">
-
             <span class="fl-pill">WHY FLOTOKEN?</span>
 
             <h2>Takeaway Order Management Made Simpler</h2>
@@ -370,51 +376,38 @@ main.container.landing-main {
                 order management and customer order tracking
                 into one platform.
             </p>
-
         </div>
 
         <div class="fl-features">
 
             <article class="fl-feature">
-
                 <div class="fl-feature-icon">🎟️</div>
-
                 <h3>Digital Order Tokens</h3>
-
                 <p>
                     Use tokens to identify and organise
                     takeaway orders instead of relying
                     only on verbal order calls.
                 </p>
-
             </article>
 
             <article class="fl-feature">
-
                 <div class="fl-feature-icon">🍽️</div>
-
                 <h3>Restaurant Management</h3>
-
                 <p>
                     Give restaurant teams a dedicated
                     workspace to manage orders and
                     coordinate counter and kitchen activity.
                 </p>
-
             </article>
 
             <article class="fl-feature">
-
                 <div class="fl-feature-icon">📱</div>
-
                 <h3>Customer Order Tracking</h3>
-
                 <p>
                     Customers can choose a restaurant,
                     place an order and follow their
                     token from the customer interface.
                 </p>
-
             </article>
 
         </div>
@@ -425,7 +418,6 @@ main.container.landing-main {
     <section class="fl-section">
 
         <div class="fl-section-heading">
-
             <span class="fl-pill">HOW IT WORKS</span>
 
             <h2>Simple Steps. Clearer Orders.</h2>
@@ -434,49 +426,36 @@ main.container.landing-main {
                 A straightforward ordering journey
                 for customers and restaurant teams.
             </p>
-
         </div>
 
         <div class="fl-steps">
 
             <article class="fl-step">
-
                 <div class="fl-step-number">1</div>
-
                 <h3>Choose a Restaurant</h3>
-
                 <p>
                     Customers open the platform
                     and select a restaurant.
                 </p>
-
             </article>
 
             <article class="fl-step">
-
                 <div class="fl-step-number">2</div>
-
                 <h3>Place Your Order</h3>
-
                 <p>
                     Customers select their items
                     and place a takeaway order.
                 </p>
-
             </article>
 
             <article class="fl-step">
-
                 <div class="fl-step-number">3</div>
-
                 <h3>Follow Your Token</h3>
-
                 <p>
                     Customers track their token
                     while restaurant staff manage
                     the order workflow.
                 </p>
-
             </article>
 
         </div>
@@ -497,14 +476,11 @@ main.container.landing-main {
 
     </section>
 
-    <!-- INSTALL BUTTON -->
     <button class="btn block" data-install hidden>
         Install FloToken on this phone
     </button>
 
-    <!-- FOOTER -->
     <footer class="fl-footer">
-
         <p>
             © FloToken · Digital Takeaway Token Platform
         </p>
@@ -513,8 +489,9 @@ main.container.landing-main {
             <a href="/pricing">Pricing</a>
             ·
             <a href="/staff">Restaurant Login</a>
+            ·
+            <a href="/customer">Customer Login</a>
         </p>
-
     </footer>
 
 </div>
