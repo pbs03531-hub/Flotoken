@@ -77,6 +77,18 @@ CREATE TABLE IF NOT EXISTS menu (
     image_type TEXT NOT NULL DEFAULT '',
     image_v INTEGER NOT NULL DEFAULT 0                  -- changes whenever the photo changes (cache busting)
 );
+
+CREATE TABLE IF NOT EXISTS restaurant_tables (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    table_number INTEGER NOT NULL UNIQUE
+        CHECK (table_number BETWEEN 1 AND 999),
+    label TEXT NOT NULL,
+    qr_token TEXT NOT NULL UNIQUE,
+    active INTEGER NOT NULL DEFAULT 1
+        CHECK (active IN (0, 1)),
+    created_at INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS orders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     day TEXT NOT NULL,                                   -- IST date; tokens restart every day
