@@ -1,3 +1,4 @@
+
 """Flotoken: takeaway token system for many restaurants.
 
 Run:   python app.py      ->  http://127.0.0.1:5000
@@ -9,7 +10,7 @@ import secrets
 import time
 from datetime import timedelta
 
-from flask import Flask, g, jsonify, redirect, render_template, request
+from flask import Flask, Response, g, jsonify, redirect, render_template, request
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 import admin
@@ -44,8 +45,8 @@ OPEN_BEFORE_SETUP = ("/static/", "/api/platform/", "/platform", "/healthz", "/sw
 
 def create_app(test_config=None):
     app = Flask(__name__)
-    on_render = bool(os.environ.get("RENDER"))          # Render sets this variable on its servers
-    legacy = os.environ.get("DB_FILE")                   # older setups named one file; use its folder
+    on_render = bool(os.environ.get("RENDER"))
+    legacy = os.environ.get("DB_FILE")
     app.config.update(
         DATA_DIR=os.environ.get("DATA_DIR") or (os.path.dirname(legacy) if legacy else os.path.join(BASE_DIR, "instance")),
         SECRET_KEY=load_secret_key(),
@@ -53,26 +54,23 @@ def create_app(test_config=None):
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=on_render or os.environ.get("COOKIE_SECURE") == "1",
         SEND_FILE_MAX_AGE_DEFAULT=timedelta(days=7),
-        PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 14,   # staff tablets stay signed in for 14 days
+        PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 14,
         JSON_SORT_KEYS=False,
-        MAX_CONTENT_LENGTH=600 * 1024,        # menu photos arrive as base64 (about 270 KB at most)
+        MAX_CONTENT_LENGTH=600 * 1024,
     )
     if test_config:
         app.config.update(test_config)
-    # Behind a hosting proxy the real visitor address and https flag arrive in X-Forwarded-* headers.
-    # Without this every visitor would look like the proxy and share one rate limit.
     if os.environ.get("TRUST_PROXY", "1" if on_render else "0") == "1":
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     os.makedirs(app.config["DATA_DIR"], exist_ok=True)
 
     app.teardown_appcontext(database.close_db)
-    app.register_blueprint(portal.bp)                    # /, /staff, /customer, /platform, /pricing ...
-    app.register_blueprint(customers.account_bp)         # /api/customer/... (one account for all restaurants)
+    app.register_blueprint(portal.bp)
+    app.register_blueprint(customers.account_bp)
     for module in (auth, orders, admin, pages, customers):
-        app.register_blueprint(module.bp, url_prefix="/r/<slug>")     # everything a restaurant uses
+        app.register_blueprint(module.bp, url_prefix="/r/<slug>")
     portal.bootstrap(app)
 
-    # /r/<slug>/... : take the restaurant code out of the address and put it back in url_for() links.
     @app.url_value_preprocessor
     def pull_slug(_endpoint, values):
         g.slug = str(values.pop("slug")).lower() if values and "slug" in values else None
@@ -91,7 +89,6 @@ def create_app(test_config=None):
     def guard():
         g.rest = g.user = g.customer = g.padmin = None
         portal.load_platform_admin()
-        # First run: nothing works until the Flotoken owner login exists.
         if request.path != "/" and not request.path.startswith(OPEN_BEFORE_SETUP) and not portal.has_platform_admin():
             return redirect("/platform")
         customers.load_customer()
@@ -103,7 +100,6 @@ def create_app(test_config=None):
                 return unavailable(403, "This restaurant is not taking orders on Flotoken right now.")
             g.rest = dict(row)
             auth.load_user()
-        # Cross-site forms cannot send JSON, so requiring it blocks CSRF on every state-changing call.
         if request.method in ("POST", "PUT", "DELETE") and "/api/" in request.path and not request.is_json:
             raise ApiError(415, "Send JSON")
 
@@ -118,7 +114,7 @@ def create_app(test_config=None):
             resp.headers["Cache-Control"] = "no-store"
         return resp
 
-    asset_version = int(time.time())     # changes on every restart so browsers fetch fresh CSS/JS
+    asset_version = int(time.time())
 
     @app.context_processor
     def inject():
@@ -157,11 +153,24 @@ def create_app(test_config=None):
             return jsonify(error="Something went wrong on the server"), 500
         return render_template("error.html", code=500, message="Something went wrong"), 500
 
+    # XML sitemap for Google Search Console
+    @app.route("/sitemap.xml")
+    def sitemap():
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://flotoken.shop/</loc>
+    </url>
+    <url>
+        <loc>https://flotoken.shop/pricing</loc>
+    </url>
+</urlset>"""
+        return Response(xml, mimetype="application/xml")
+
     return app
 
 
 app = create_app()
 
 if __name__ == "__main__":
-    # host 0.0.0.0 lets phones and TVs on the same Wi-Fi open http://<your-laptop-ip>:5000
     app.run(host="0.0.0.0", port=5000, debug=os.environ.get("FLASK_DEBUG", "1") == "1")
