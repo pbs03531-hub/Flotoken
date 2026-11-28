@@ -258,6 +258,8 @@ MIGRATIONS = {
         ("image_v", "INTEGER NOT NULL DEFAULT 0"),
     ],
     "orders": [
+        ("table_id", "INTEGER"),
+        ("table_label", "TEXT NOT NULL DEFAULT ''"),
         ("customer_id", "INTEGER"),
         ("rating", "INTEGER CHECK (rating BETWEEN 1 AND 5)"),
         ("rating_note", "TEXT NOT NULL DEFAULT ''"),
