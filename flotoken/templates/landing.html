@@ -1,14 +1,93 @@
+
 {% extends "base.html" %}
-{% block title %}Welcome{% endblock %}
-{% block header %}{% endblock %}
-{% block mainclass %}auth-wrap{% endblock %}
-{% block content %}
-<div class="auth-card stack landing">
-  <div class="center"><span class="brand big"><i>F</i></span><h1>Flotoken</h1><p class="muted">Takeaway tokens for restaurants. Nobody waits twice for one parcel.</p></div>
-  <a class="choice" href="/staff" id="go-staff"><b>Restaurant login</b><span>For restaurant owners and staff: counter, kitchen and admin.</span></a>
-  <a class="choice alt" href="/customer" id="go-customer"><b>I am a customer</b><span>Sign up or log in, pick a restaurant, order and track your token.</span></a>
-  <button class="btn block" data-install hidden>Install Flotoken on this phone</button>
-  <p class="muted small center"><a href="/pricing">Pricing</a> · <a href="/platform">Flotoken team</a></p>
-</div>
+
+{% block title %}Restaurant Takeaway Token Platform{% endblock %}
+
+{% block head %}
+<meta name="description" content="FloToken helps restaurants manage takeaway orders with digital tokens. Customers can choose a restaurant, place an order and track their token.">
+<link rel="canonical" href="https://flotoken.shop/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="FloToken | Restaurant Takeaway Token Platform">
+<meta property="og:description" content="Digital takeaway tokens and order tracking for restaurants and customers.">
+<meta property="og:url" content="https://flotoken.shop/">
+
+<meta name="twitter:card" content="summary">
 {% endblock %}
-{% block scripts %}<script>if (typeof paintInstall === 'function') paintInstall();</script>{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block mainclass %}auth-wrap{% endblock %}
+
+{% block content %}
+
+<div class="auth-card stack landing">
+
+  <div class="center">
+    <span class="brand big"><i>F</i></span>
+
+    <h1>FloToken – Restaurant Takeaway Token Platform</h1>
+
+    <p class="muted">
+      Digital takeaway tokens and live order tracking
+      for restaurants and their customers.
+    </p>
+  </div>
+
+  <a class="choice" href="/staff" id="go-staff">
+    <b>Restaurant Login</b>
+    <span>
+      For restaurant owners and staff to manage
+      counter, kitchen and administration.
+    </span>
+  </a>
+
+  <a class="choice alt" href="/customer" id="go-customer">
+    <b>I am a Customer</b>
+    <span>
+      Sign up or log in, choose a restaurant,
+      place an order and track your token.
+    </span>
+  </a>
+
+  <button class="btn block" data-install hidden>
+    Install FloToken on this phone
+  </button>
+
+  <section class="stack">
+    <h2>Takeaway Order Management Made Simpler</h2>
+
+    <p class="muted">
+      FloToken is a restaurant takeaway token platform
+      designed to help restaurants organise customer orders
+      and manage their counter and kitchen workflows.
+    </p>
+
+    <h2>Digital Tokens and Order Tracking</h2>
+
+    <p class="muted">
+      Customers can select a restaurant, place takeaway
+      orders and follow their token. Restaurant staff can
+      manage orders through their restaurant login.
+    </p>
+
+    <p class="center">
+      <a href="/pricing">View FloToken Pricing</a>
+    </p>
+  </section>
+
+  <p class="muted small center">
+    <a href="/pricing">Pricing</a>
+    ·
+    <a href="/platform">FloToken Team</a>
+  </p>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+if (typeof paintInstall === 'function') paintInstall();
+</script>
+{% endblock %}
