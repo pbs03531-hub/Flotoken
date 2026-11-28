@@ -146,6 +146,8 @@ CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(order_id);
 # Created after migrations, because old databases only get these columns then.
 LATE_INDEXES = """
 CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders(customer_id);
+CREATE INDEX IF NOT EXISTS idx_orders_table_day
+ON orders(table_id, day);
 """
 
 DEFAULT_SETTINGS = {
